@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>oner call · modernes Call Center</title>
+  <!-- Google Fonts + Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f4f7fc;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* NAVIGATION */
+    .navbar {
+      background: white;
+      box-shadow: 0 8px 20px -8px rgba(0,0,0,0.08);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    .logo i {
+      color: #E20074;
+      font-size: 2rem;
+    }
+
+    .logo span {
+      background: #E20074;
+      color: white;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      margin-left: 0.3rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1e293b;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #E20074;
+    }
+
+    .btn-outline-small {
+      background: transparent;
+      border: 1.5px solid #E20074;
+      color: #E20074;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-outline-small:hover {
+      background: #E20074;
+      color: white;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 4rem 0 5rem;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero .magenta {
+      color: #E20074;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #475569;
+      margin-bottom: 2.5rem;
+      max-width: 90%;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #E20074;
+      border: none;
+      color: white;
+      padding: 0.9rem 2.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 16px rgba(226, 0, 116, 0.25);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: #b8005f;
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(226, 0, 116, 0.3);
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+      padding: 0.9rem 2.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: #E20074;
+      background: #faf0f5;
+    }
+
+    .hero-image {
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><circle cx="200" cy="150" r="120" fill="%23E20074" opacity="0.1"/><circle cx="170" cy="130" r="50" fill="%23E20074" opacity="0.2"/><path d="M120,180 Q200,90 280,180" stroke="%23E20074" stroke-width="4" fill="none" stroke-dasharray="6 6"/><circle cx="140" cy="190" r="8" fill="%23E20074"/><circle cx="260" cy="190" r="8" fill="%23E20074"/><text x="150" y="150" font-family="Arial" fill="%23E20074" font-size="40" font-weight="bold">📞</text></svg>') no-repeat center;
+      background-size: contain;
+      min-height: 300px;
+      border-radius: 40px;
+    }
+
+    /* Kunden-Logos / vertrauen */
+    .trust-bar {
+      background: white;
+      padding: 2rem 0;
+      border-top: 1px solid #e9eef2;
+      border-bottom: 1px solid #e9eef2;
+    }
+
+    .trust-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 2rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .trust-flex i {
+      font-size: 2rem;
+      color: #94a3b8;
+    }
+
+    /* LEISTUNGEN */
+    .services {
+      padding: 5rem 0;
+      background: white;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #475569;
+      max-width: 700px;
+      margin: 0 auto 4rem auto;
+      font-size: 1.2rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .service-card {
+      background: #f8fafc;
+      padding: 2.5rem 1.8rem;
+      border-radius: 2rem;
+      transition: 0.2s;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: #E20074;
+      box-shadow: 0 25px 30px -15px rgba(226,0,116,0.15);
+    }
+
+    .service-icon {
+      background: white;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem auto;
+      font-size: 2rem;
+      color: #E20074;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.03);
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .service-card p {
+      color: #475569;
+    }
+
+    /* SPEZIAL: SURVEY APP VORSCHAU (das Produkt) */
+    .survey-preview {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: white;
+      padding: 5rem 0;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .preview-text h2 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .preview-text .magenta-light {
+      color: #ff99c8;
+    }
+
+    .preview-text ul {
+      list-style: none;
+      margin: 2rem 0;
+    }
+
+    .preview-text li {
+      margin: 0.9rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    .preview-text li i {
+      color: #E20074;
+      background: rgba(255,255,255,0.1);
+      padding: 0.4rem;
+      border-radius: 50%;
+    }
+
+    .preview-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 2.5rem;
+      padding: 2rem;
+      box-shadow: 0 30px 40px -20px black;
+    }
+
+    .preview-card .mini-field {
+      background: rgba(255,255,255,0.08);
+      border-radius: 40px;
+      padding: 0.9rem 1.2rem;
+      margin: 1rem 0;
+      display: flex;
+      gap: 1rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .email-chip {
+      background: #E20074;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-block;
+      margin: 0.5rem 0;
+    }
+
+    /* KONTAKT */
+    .contact {
+      padding: 5rem 0;
+      background: #f1f5f9;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: white;
+      border-radius: 3rem;
+      padding: 3rem;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.05);
+    }
+
+    .contact h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .contact-item i {
+      background: #ffe8f2;
+      padding: 1rem;
+      border-radius: 50%;
+      color: #E20074;
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+      font-family: inherit;
+    }
+
+    .contact-form textarea {
+      border-radius: 30px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      background: #E20074;
+      border: none;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .contact-form button:hover {
+      background: #b8005f;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #f1f5f9;
+      text-decoration: none;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .hero-grid, .preview-grid, .contact-container {
+        grid-template-columns: 1fr;
+      }
+      .nav-flex {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="container nav-flex">
+      <div class="logo">
+        <i class="fas fa-headset"></i> oner call <span>call center</span>
+      </div>
+      <div class="nav-links">
+        <a href="#">Start</a>
+        <a href="#services">Leistungen</a>
+        <a href="#survey">Survey-Tool</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+      <div>
+        <button class="btn-outline-small"><i class="fas fa-phone-alt"></i> +49 30 123 4567</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Mehr Kundennähe <span class="magenta">mit smarten Surveys</span></h1>
+        <p>Maßgeschneiderte Telekom-Umfragen, PDF-Rechnungen & nahtlose Integration – die Lösung für Ihren Call Center Erfolg.</p>
+        <div class="cta-group">
+          <button class="btn-primary" onclick="document.getElementById('survey').scrollIntoView({behavior:'smooth'});"><i class="fas fa-rocket"></i> Survey entdecken</button>
+          <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});"><i class="fas fa-calendar-alt"></i> Beratung</button>
+        </div>
+      </div>
+      <div class="hero-image"></div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="container trust-flex">
+      <span><i class="fas fa-check-circle" style="color:#E20074;"></i> 98% Kundenzufriedenheit</span>
+      <span><i class="fas fa-database"></i> 10k+ Umfragen/Monat</span>
+      <span><i class="fas fa-shield-alt"></i> DSGVO-konform</span>
+      <span><i class="fas fa-clock"></i> Echtzeit‑PDF</span>
+    </div>
+  </div>
+
+  <!-- SERVICES / LEISTUNGEN -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title">Unsere Leistungen für Ihren Call Center</h2>
+      <div class="section-sub">Wir liefern nicht nur Software, sondern komplette Prozessoptimierung.</div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-file-pdf"></i></div>
+          <h3>PDF on demand</h3>
+          <p>Automatische Rechnungserstellung aus Kundendaten – perfekt für Telekom-Surveys.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Mobile First</h3>
+          <p>Ihre Agenten erfassen Daten auf jedem Gerät – Tablet, Handy, Desktop.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-envelope"></i></div>
+          <h3>E-Mail Anbindung</h3>
+          <p>Direktversand an oner.ntcc@gmail.com oder jede andere Adresse.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Reporting</h3>
+          <p>Alle Umfragen zentral auswertbar – als CSV oder direkt im Dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURVEY APP VORSCHAU (das Produkt) -->
+  <section id="survey" class="survey-preview">
+    <div class="container preview-grid">
+      <div class="preview-text">
+        <h2>📋 Telekom Survey <span class="magenta-light">All‑in‑one App</span></h2>
+        <p>Speziell entwickelt für Call Center, die Telekom-Kunden betreuen. Inklusive aller Fragen, PDF+Email.</p>
+        <ul>
+          <li><i class="fas fa-user-tie"></i> Kundendaten: Name · Firma · Telefon · E-Mail</li>
+          <li><i class="fas fa-tag"></i> Sechs exakte Survey-Fragen (Anbieter, Laufzeit max. 6 Monate, Tarif, SIM-Karten, Zahlung, Ausland)</li>
+          <li><i class="fas fa-file-invoice"></i> PDF mit „Rechnung an oner.ntcc@gmail.com“ – sofort als Vorschau</li>
+          <li><i class="fas fa-at"></i> E-Mail-Button öffnet fertige Mail mit PDF-Hinweis</li>
+        </ul>
+        <div class="email-chip" style="background: #E20074; color:white; margin-top:1rem;">📧 oner.ntcc@gmail.com (Rechnungsziel)</div>
+      </div>
+      <div class="preview-card">
+        <div style="background: rgba(255,255,255,0.1); border-radius: 30px; padding:1rem;">
+          <div style="display:flex; gap:0.5rem; color:white;"><i class="fas fa-user"></i> Max Mustermann · Muster GmbH</div>
+          <div class="mini-field"><i class="fas fa-tower-cell"></i> Anbieter: Telekom</div>
+          <div class="mini-field"><i class="fas fa-hourglass-half"></i> Vertrag: 4 Monate</div>
+          <div class="mini-field"><i class="fas fa-sim-card"></i> SIM-Karten: 2</div>
+          <div class="mini-field"><i class="fas fa-euro-sign"></i> 64,95 €</div>
+          <div style="margin-top:1rem; background:#E20074; border-radius:40px; padding:0.7rem; text-align:center; color:white; font-weight:600;">PDF erstellen & Absenden</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT / DEMO ANFRAGE -->
+  <section id="contact" class="contact">
+    <div class="container contact-container">
+      <div>
+        <h3>📞 Jetzt unverbindliches Gespräch</h3>
+        <p>Stellen Sie Ihre Call-Center-Lösung auf die nächste Stufe – mit unserer Survey-App.</p>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div><strong>Telefon</strong><br>+49 30 123 4567</div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div><strong>E-Mail</strong><br>vertrieb@onercall.example</div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-pin"></i>
+          <div><strong>Hauptsitz</strong><br>MagentaStraße 12, 10117 Berlin</div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Demo anfordern</h3>
+        <input type="text" placeholder="Name" value="Inhaber oner call">
+        <input type="email" placeholder="E-Mail" value="oner.ntcc@gmail.com">
+        <input type="text" placeholder="Firma" value="oner call center">
+        <textarea rows="3" placeholder="Ich interessiere mich für die Telekom Survey App..."></textarea>
+        <button>Nachricht senden <i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="logo" style="justify-content:center; color:white;"><i class="fas fa-headset"></i> oner call</div>
+      <div class="footer-links">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">AGB</a>
+        <a href="#">Karriere</a>
+      </div>
+      <p style="margin-top:2rem;">© 2026 oner call – modernes Call Center. Alle Rechte vorbehalten.</p>
+      <p style="margin-top:1rem; font-size:0.85rem;">💡 Integrierte Lösung: Telekom Survey · PDF · E-Mail an oner.ntcc@gmail.com</p>
+    </div>
+  </footer>
+
+  <!-- KLEINES SCRIPT FÜR KONTAKT‑DEMO (Nur UI‑Feedback) -->
+  <script>
+    (function() {
+      // Smooth scroll für interne Links (ohne Überschreiben)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Demo kontakt button feedback
+      const contactBtn = document.querySelector('.contact-form button');
+      if (contactBtn) {
+        contactBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          alert('✅ Vielen Dank für Ihr Interesse! (Demoanfrage simuliert)\n\nWir melden uns innerhalb von 24h bei oner.ntcc@gmail.com.');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
